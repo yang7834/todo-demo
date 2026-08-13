@@ -1,3 +1,15 @@
+/* 设计令牌：黑白灰阶 + 等宽数字，收据/小票质感 */
+:root {
+  --bg: #f2f2f2; /* 桌面底色 */
+  --paper: #ffffff; /* 纸条 */
+  --ink: #111111; /* 主黑 */
+  --ink-soft: #6b6b6b; /* 次级文字 */
+  --line: #d9d9d9; /* 细线 / 未激活 */
+  --faint: #b0b0b0; /* 更弱的灰（占位、完成态） */
+  --mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas,
+    'Liberation Mono', monospace;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -6,11 +18,12 @@
 
 body {
   font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
-  background: #fff;
-  color: #111;
+  background: var(--bg);
+  color: var(--ink);
   display: flex;
   justify-content: center;
-  padding: 48px 16px;
+  padding: 40px 16px;
+  -webkit-font-smoothing: antialiased;
 }
 
 .page {
@@ -18,90 +31,179 @@ body {
   max-width: 440px;
 }
 
-h1 {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  border-bottom: 2px solid #111;
-  padding-bottom: 14px;
-  margin-bottom: 24px;
+/* 纸条：白纸 + 细边框 + 极淡投影，让它轻轻浮在桌面上 */
+.receipt {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 26px 24px 18px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
 }
 
+/* 头部：标题 + 撕纸点线 */
+.head {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+
+h1 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+/* 进度线：底层虚线（未完成），上层实线（已完成），按百分比盖上去 */
+.meter {
+  height: 4px;
+  margin-bottom: 18px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--line) 0,
+    var(--line) 8px,
+    transparent 8px,
+    transparent 14px
+  );
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+/* 计数器：等宽大数字 + 小标签 */
+.count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.count-num {
+  font-family: var(--mono);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.count-label,
+.count-done {
+  font-size: 13px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+}
+
+/* 输入行 */
 .input-row {
   display: flex;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 20px;
 }
 
 .new-input {
   flex: 1;
-  padding: 10px 14px;
+  min-width: 0;
+  padding: 10px 12px;
   font-size: 15px;
-  border: 1px solid #111;
-  background: #fff;
-  color: #111;
+  font-family: inherit;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
   outline: none;
 }
 
+.new-input::placeholder {
+  color: var(--faint);
+}
+
 .new-input:focus {
-  box-shadow: 0 0 0 1px #111;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
 }
 
 .add-btn {
-  padding: 10px 20px;
+  padding: 10px 18px;
   font-size: 15px;
-  background: #111;
+  background: var(--ink);
   color: #fff;
-  border: 1px solid #111;
+  border: 1px solid var(--ink);
   cursor: pointer;
   letter-spacing: 2px;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .add-btn:hover {
-  background: #fff;
-  color: #111;
+  background: var(--paper);
+  color: var(--ink);
 }
 
-.count {
-  font-size: 13px;
-  color: #666;
-  margin-bottom: 12px;
-}
-
+/* 清单：每行用底部细线分隔，像小票的一行一行 */
 .list {
   list-style: none;
+  margin-bottom: 4px;
 }
 
 .list li {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border: 1px solid #111;
-  padding: 12px 16px;
-  margin-bottom: 8px;
+  padding: 12px 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+.list li:last-child {
+  border-bottom: none;
 }
 
 .item {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex: 1;
+  min-width: 0;
   cursor: pointer;
 }
 
-.item input[type='checkbox'] {
-  width: 16px;
-  height: 16px;
-  accent-color: #111;
+/* 自定义勾选框：方框，勾选后填充黑 + 白色对勾 */
+.check {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--ink);
   cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.check:checked {
+  background: var(--ink);
+}
+
+.check:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 4px;
+  height: 8px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
 }
 
 .text {
   font-size: 15px;
+  overflow-wrap: anywhere;
 }
 
 .done .text {
   text-decoration: line-through;
-  color: #999;
+  color: var(--faint);
 }
 
 .del {
@@ -109,18 +211,73 @@ h1 {
   background: none;
   font-size: 20px;
   line-height: 1;
-  color: #111;
+  color: var(--faint);
   cursor: pointer;
-  padding: 0 4px;
+  padding: 2px 6px;
+  transition: color 0.15s ease;
 }
 
 .del:hover {
-  opacity: 0.4;
+  color: var(--ink);
 }
 
+/* 移动端：消除点击高亮 + 避免双击缩放延迟 */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+input {
+  touch-action: manipulation;
+}
+
+/* 空态 */
 .empty {
   text-align: center;
-  color: #999;
+  color: var(--ink-soft);
   font-size: 14px;
-  margin-top: 24px;
+  letter-spacing: 1px;
+  padding: 24px 0;
+}
+
+/* 底部合计：等宽小字 + 撕纸点线，像小票的合计行 */
+.foot {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: 8px;
+  border-top: 1px dashed var(--line);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  letter-spacing: 1px;
+}
+
+/* 键盘焦点可见 */
+.add-btn:focus-visible,
+.check:focus-visible,
+.del:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* 小屏收紧边距 */
+@media (max-width: 480px) {
+  body {
+    padding: 20px 12px;
+  }
+
+  .receipt {
+    padding: 20px 16px 16px;
+  }
+}
+
+/* 尊重「减少动态效果」的系统设置 */
+@media (prefers-reduced-motion: reduce) {
+  .meter-fill,
+  .add-btn,
+  .check,
+  .del {
+    transition: none;
+  }
 }
