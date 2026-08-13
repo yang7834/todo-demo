@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: #fff;
+  color: #111;
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}
+
+.page {
+  width: 100%;
+  max-width: 440px;
+}
+
+h1 {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  border-bottom: 2px solid #111;
+  padding-bottom: 14px;
+  margin-bottom: 24px;
+}
+
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.new-input {
+  flex: 1;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  outline: none;
+}
+
+.new-input:focus {
+  box-shadow: 0 0 0 1px #111;
+}
+
+.add-btn {
+  padding: 10px 20px;
+  font-size: 15px;
+  background: #111;
+  color: #fff;
+  border: 1px solid #111;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+.add-btn:hover {
+  background: #fff;
+  color: #111;
+}
+
+.count {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.list {
+  list-style: none;
+}
+
+.list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #111;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.item input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  accent-color: #111;
+  cursor: pointer;
+}
+
+.text {
+  font-size: 15px;
+}
+
+.done .text {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.del {
+  border: none;
+  background: none;
+  font-size: 20px;
+  line-height: 1;
+  color: #111;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.del:hover {
+  opacity: 0.4;
+}
+
+.empty {
+  text-align: center;
+  color: #999;
+  font-size: 14px;
+  margin-top: 24px;
+}
